@@ -1,0 +1,10 @@
+// Cover image: rough handwriting with the red pen on it, next to the name. Writes public/thumbnail.png.
+import { launch, URL_ } from '../e2e/lib.mjs'; import { write } from '../e2e/strokes.mjs'
+const b = await launch(), p = await b.newPage({ viewport: { width: 1280, height: 720 } }); await p.goto(URL_); await p.waitForSelector('.row.bad svg')
+const ink = (t, y, x = 44, size = 64) => write(t, { x, y, size }).map(s => `<polyline points="${s.map(q => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' ')}"/>`).join('')
+await p.evaluate(([a, c, fix]) => {
+  const mark = '<svg viewBox="0 0 40 28" style="fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2"><path stroke="#b9d3ae" d="M2 20c4-9 6 3 9-4s4 5 7-1"/><path stroke="#fff" d="M2 25.500h36"/><path stroke="#ff8d7e" stroke-width="3" d="M22 13l5 6L38 3"/></svg>'
+  document.body.innerHTML = `<style>body{margin:0;height:720px;display:grid;grid-template-columns:690px 1fr;align-items:center;overflow:hidden}.pad{margin-left:56px;width:634px;height:520px;background:linear-gradient(#b9d3ae66 1px,transparent 1px) 0 0/100% 26px,linear-gradient(90deg,#b9d3ae66 1px,transparent 1px) 0 0/26px 100%,#f1f6e8;box-shadow:0 10px 40px #0006;transform:rotate(-1.5deg)}.pad svg{width:100%;height:100%;fill:none;stroke:#22302a;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.side{padding:0 50px 0 56px;color:#fff}.side svg{width:150px;height:auto}h1{font-size:92px;line-height:1;margin:14px 0 18px;letter-spacing:-.03em;color:#fff}p{font-size:40px;line-height:1.2;margin:0;color:#e3efdc}</style>
+  <div class="pad"><svg viewBox="0 0 634 520">${a}${c}<g stroke="#b3261e" stroke-width="6">${fix}<path d="M214 384l64-92"/><path d="M300 268C130 262 20 286 20 336s120 74 296 72 298-30 296-80-130-66-330-58"/></g></svg></div><div class="side">${mark}<h1>Proofline</h1><p>Draw it rough.<br>Get it right.</p></div>`
+}, [ink('3(x - 4) = 2x + 5', 70), ink('3x - 4 = 2x + 5', 300), ink('12', 196, 236, 58)])
+await p.waitForTimeout(400); await p.screenshot({ path: 'public/thumbnail.png' }); await b.close()

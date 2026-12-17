@@ -1,0 +1,6 @@
+// Contact sheets of the finished film: the middle and the end of each scene.
+import { execFileSync as sh } from 'node:child_process'; import fs from 'node:fs'; import ffmpeg from '@ffmpeg-installer/ffmpeg'; import sharp from 'sharp'
+const O = 'video/out', s = JSON.parse(fs.readFileSync(O + '/starts.json')), info = (() => { try { sh(ffmpeg.path, ['-i', O + '/proofline-demo.mp4'], { stdio: 'pipe' }) } catch (e) { return String(e.stderr) } })(); console.log(info.match(/Duration.*|Stream.*/g).join('\n'))
+const len = +info.match(/Duration: 00:(\d+):([\d.]+)/).slice(1).reduce((m, x) => m * 60 + +x, 0), times = s.flatMap((a, i) => { const z = s[i + 1] ?? len; return [a + (z - a) * .5, z - .25] }), W = 800, H = 450
+const tiles = times.map((t, i) => { const f = `${O}/t${i}.jpg`; sh(ffmpeg.path, ['-y', '-loglevel', 'error', '-ss', t.toFixed(2), '-i', O + '/proofline-demo.mp4', '-frames:v', '1', '-vf', `scale=${W}:${H}`, f]); return f })
+for (let k = 0; k * 8 < tiles.length; k++) await sharp({ create: { width: W * 2, height: H * 4, channels: 3, background: '#000' } }).composite(tiles.slice(k * 8, k * 8 + 8).map((f, i) => ({ input: f, left: i % 2 * W, top: (i >> 1) * H }))).jpeg({ quality: 85 }).toFile(`${O}/sheet${k + 1}.jpg`)

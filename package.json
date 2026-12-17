@@ -1,0 +1,28 @@
+{
+  "name": "proofline",
+  "version": "1.0.0",
+  "description": "Grammarly for math: draw or type rough working, get it typeset, checked line by line and explained.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --mode addon",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js"
+  },
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "mathjax-full": "^3.2.1",
+    "mathjs": "^15.3.0",
+    "onnxruntime-web": "^1.31.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@playwright/test": "^1.66.0",
+    "sharp": "^0.35.6",
+    "vite": "^8.4.4"
+  },
+  "private": true,
+  "engines": { "node": ">=22" }
+}

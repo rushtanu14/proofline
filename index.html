@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Proofline: draw it rough, get it right</title>
+  <meta name="description" content="Draw or type rough math. Proofline typesets it, checks every step, names the slip and shows the working. Free, private and on your device.">
+  <meta name="theme-color" content="#17463D">
+  <meta property="og:title" content="Proofline">
+  <meta property="og:description" content="Draw it rough. Get it right. Like Grammarly, for your math working.">
+  <meta property="og:image" content="https://rushtanu14.github.io/proofline/thumbnail.png">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <a class="skip" href="#entry">Skip to the line you are writing</a>
+  <header class="bar">
+    <h1 class="brand"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M2 20c4-9 6 3 9-4s4 5 7-1" /><path class="straight" d="M2 25.500h36"/><path class="tick" d="M22 13l5 6L38 3"/></svg>Proofline</h1>
+    <p class="pitch">Draw it rough. Get it right.</p>
+    <nav aria-label="Sheet">
+      <details class="menu"><summary>Examples</summary><div id="examples"></div></details>
+      <label class="switch" title="Hide answers and take the steps one at a time"><input type="checkbox" id="practice"><span></span><i>Practice<b> mode</b></i></label>
+      <button id="open-docs" class="docs"><svg viewBox="0 0 18 24" aria-hidden="true"><path d="M0 2a2 2 0 0 1 2-2h10l6 6v16a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2z"/><path class="t" d="M4 11h10M4 14.500h10M4 18h7"/></svg><span><b>Google </b>Docs</span></button>
+      <details class="menu right"><summary>More</summary><div><button data-do="latex">Copy as LaTeX</button><button data-do="print">Print or save as PDF</button><button data-do="clear">Start a blank sheet</button></div></details>
+    </nav>
+  </header>
+
+  <main>
+    <section class="sheet" aria-label="Your sheet">
+      <div class="paper">
+        <div class="block"><label>Sheet<input id="title" maxlength="60" autocomplete="off"></label><div>Date<span id="date"></span></div><div>Check<span id="status" role="status"></span></div></div>
+        <ol id="above" class="lines"></ol>
+
+        <div id="composer" data-mode="type">
+          <div class="modes" role="group" aria-label="How to add this line">
+            <button data-mode="type" aria-pressed="true">Type</button><button data-mode="write" aria-pressed="false">Write</button><button data-mode="sketch" aria-pressed="false">Sketch</button>
+            <span id="where"></span>
+          </div>
+          <div id="preview" aria-live="polite"></div>
+          <div class="pane type">
+            <div class="field"><div id="ghost" aria-hidden="true"></div><input id="entry" aria-label="Type math" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="enter"></div>
+          </div>
+          <div class="pane write">
+            <canvas id="ink" aria-label="Write one line of math here with a pencil, finger or mouse. To use a keyboard, choose Type."></canvas>
+            <p id="ink-hint">Write one line here</p>
+            <div class="tools"><button data-ink="undo">Undo</button><button data-ink="erase" aria-pressed="false">Eraser</button><button data-ink="clear">Clear</button><span id="reader" role="status"></span></div>
+          </div>
+          <div class="pane sketch">
+            <div class="board"><svg id="clean" aria-hidden="true"></svg><canvas id="rough" aria-label="Sketch a shape here with a pencil, finger or mouse"></canvas><p id="sketch-hint">Sketch a beam, box, circle, triangle or force arrow</p></div>
+            <div id="measure"></div>
+            <div class="tools"><button data-sk="undo">Undo</button><button data-sk="clear">Clear</button></div>
+          </div>
+          <div id="offers"></div>
+          <div class="commit"><button id="add" class="primary">Add line</button><button id="as-text">Edit as text</button><button id="cancel">Cancel</button></div>
+        </div>
+
+        <ol id="below" class="lines"></ol>
+        <button id="to-end" class="quiet">Continue at the end of the sheet</button>
+      </div>
+    </section>
+    <aside id="work" aria-label="Working"></aside>
+  </main>
+
+  <dialog id="docs" aria-labelledby="docs-title">
+    <form method="dialog"><button class="close" aria-label="Close">Close</button></form>
+    <h2 id="docs-title">Use Proofline with Google Docs</h2>
+    <section><h3>Paste this sheet into a Doc</h3><p>Copies every line as a sharp equation picture, with a text description for screen readers.</p>
+      <label class="check"><input type="checkbox" id="with-steps" checked>Include the worked steps</label>
+      <p class="row"><button id="copy-docs" class="primary">Copy for Google Docs</button><a class="button" href="https://docs.new" target="_blank" rel="noopener">Open a new Doc</a></p></section>
+    <section><h3>Or work inside the Doc</h3><p>The sidebar reads the math you typed in the Doc, checks it, and swaps it for clean equations.</p>
+      <ol><li>In your Doc, open Extensions, then Apps Script.</li><li>Replace what is there with the script. <button data-copy="Code.gs">Copy the script</button></li><li>Add an HTML file called Sidebar and paste the page in. <button data-copy="Sidebar.html">Copy the page</button></li><li>Save, reload the Doc, then choose Proofline in the menu bar. Google asks you to allow it the first time.</li></ol></section>
+  </dialog>
+  <div id="toast" role="status"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
