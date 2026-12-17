@@ -8,7 +8,7 @@ Track: AI in Education. Also opt in to Best Design and Accessible Education if t
 
 Ryze Submission ID: RYZE-______ (fill in)
 
-Links: demo site, GitHub repo, video (fill in after publishing)
+Links: https://rushtanu14.github.io/proofline/ and https://github.com/rushtanu14/proofline. Video: fill in after the YouTube upload.
 
 Gallery, in order: public/thumbnail.png, docs/slip.png, docs/write.png, docs/beam.png, docs/practice.png, docs/docs.png
 
