@@ -1,6 +1,6 @@
 # Proofline
 
-Draw it rough. Get it right.
+Draw it rough. Get it right. [Try it](https://rushtanu14.github.io/proofline/)
 
 Proofline is like Grammarly for math. Write a line by hand, type it in shorthand, or sketch a shape. It cleans the line up, checks it against the one before, names the slip and shows how to fix it.
 
